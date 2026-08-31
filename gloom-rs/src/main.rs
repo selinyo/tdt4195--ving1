@@ -54,20 +54,49 @@ fn offset<T>(n: u32) -> *const c_void {
 
 // == // Generate your VAO here
 unsafe fn create_vao(vertices: &Vec<f32>, indices: &Vec<u32>) -> u32 {
-    // Implement me!
-
-    // Also, feel free to delete comments :)
-
-    // This should:
     // * Generate a VAO and bind it
-    // * Generate a VBO and bind it
-    // * Fill it with data
-    // * Configure a VAP for the data and enable it
-    // * Generate a IBO and bind it
-    // * Fill it with data
-    // * Return the ID of the VAO
+    let mut vao: GLuint = 0;
+    gl::GenVertexArrays(1, &mut vao);
+    gl::BindVertexArray(vao);
 
-    0
+    // * Generate a VBO and bind it
+    let mut vbo: GLuint = 0;
+    gl::GenBuffers(1, &mut vbo);
+    gl::BindBuffer(gl::ARRAY_BUFFER, vbo);
+    // * Fill it with data
+    gl::BufferData(gl::ARRAY_BUFFER,
+    byte_size_of_array(&vertices),
+    pointer_to_array(&vertices),
+    gl::STATIC_DRAW);
+
+    // * Configure a VAP for the data and enable it
+    let mut vap: GLuint = 0;
+    let size: GLuint = 3;
+    gl::VertexAttribPointer(
+        vap,
+        size,
+        gl::FLOAT,
+        gl::FALSE,
+        20, //vet ikke helt hva jeg skal sette stride til?
+        ptr::null()
+    );
+    gl::EnableVertexAttribArray(vap);
+
+    // * Generate a IBO and bind it
+    let mut ibo: GLuint = 0;
+    gl::GenBuffers(1, &mut ibo);
+    gl::BindBuffer(gl::ELEMENT_ARRAY_BUFFER, ibo);
+
+    // * Fill it with data
+    gl::BufferData(
+        gl::ELEMENT_ARRAY_BUFFER,
+        byte_size_of_array(indices),
+        pointer_to_array(indices),
+        gl::STATIC_DRAW
+    );
+
+    // * Return the ID of the VAO
+    return vao;
 }
 
 
